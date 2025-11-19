@@ -1,0 +1,27 @@
+---
+- name: Show magic variables on Docker containers
+  hosts: label_showcase_ansible
+  gather_facts: true
+
+  tasks:
+    - name: Basic magic vars
+      ansible.builtin.debug:
+        msg:
+          inventory_hostname: "{{ inventory_hostname }}"
+          ansible_play_hosts: "{{ ansible_play_hosts }}"
+          group_names: "{{ group_names }}"
+          playbook_dir: "{{ playbook_dir }}"
+
+    - name: Hostvars for this container (Auszug)
+      ansible.builtin.debug:
+        var: hostvars[inventory_hostname]
+      tags: [hostvars]
+
+    - name: Some ansible_facts
+      ansible.builtin.debug:
+        msg:
+          ansible_hostname: "{{ ansible_facts.hostname }}"
+          ansible_os_family: "{{ ansible_facts.os_family | default('unknown') }}"
+          ansible_distribution: "{{ ansible_facts.distribution | default('unknown') }}"
+          ansible_distribution_version: "{{ ansible_facts.distribution_version | default('unknown') }}"
+      tags: [facts]

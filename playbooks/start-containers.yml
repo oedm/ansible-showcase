@@ -1,0 +1,34 @@
+---
+- name: Start Ansible demo containers
+  hosts: localhost
+  gather_facts: false
+
+  vars:
+    demo_containers:
+      - name: ansible-demo-1
+        image: python:3.12-alpine
+      - name: ansible-demo-2
+        image: python:3.12-alpine
+
+  tasks:
+    - name: Get Podman system information
+      containers.podman.podman_system_info:
+
+    - name: Get Podman system information into a variable
+      containers.podman.podman_system_info:
+      register: podman_info
+
+    - name: Printing Podman System info
+      debug:
+        msg: "{{ podman_info['podman_system_info'] }}"
+
+    - name: Ensure demo containers are running
+      containers.podman.podman_container:
+        name: "{{ item.name }}"
+        image: "{{ item.image }}"
+        state: started
+        command: ["sleep", "infinity"]
+        #rm: true
+        label:
+          showcase: ansible
+      loop: "{{ demo_containers }}"

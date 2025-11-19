@@ -1,0 +1,9 @@
+---
+# file: docker-ping.yml
+
+- name: Ping
+  hosts: label_showcase_ansible
+  gather_facts: false
+  tasks:
+    - name: Hello, are you there?
+      ansible.builtin.ping:

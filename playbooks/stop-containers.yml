@@ -1,0 +1,16 @@
+---
+- name: Start Ansible demo containers
+  hosts: localhost
+  gather_facts: false
+
+  vars:
+    demo_containers:
+      - name: ansible-demo-1
+      - name: ansible-demo-2
+
+  tasks:
+    - name: Ensure demo containers are removed
+      containers.podman.podman_container:
+        name: "{{ item.name }}"
+        state: absent
+      loop: "{{ demo_containers }}"

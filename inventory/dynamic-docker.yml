@@ -1,0 +1,9 @@
+---
+plugin: containers.podman.podman_containers
+include_stopped: false
+#label_selectors:
+#  role: api
+keyed_groups:
+ - prefix: label
+   key: 'podman_labels'
+connection_plugin: containers.podman.podman
